@@ -3,9 +3,14 @@ server:
 
 spring:
   application:
-    name: ms-pedidos
+    name: ms-productos
 
   r2dbc:
-    url: r2dbc:postgresql://${DB_HOST:db.dtwjghxqvzmrgsntgkpn.supabase.co}:${DB_PORT:5432}/${DB_NAME:postgres}?sslMode=${DB_SSL_MODE:require}
-    username: ${DB_USER:postgres}
-    password: ${DB_PASSWORD:@Fantasmita110207}
+    url: r2dbc:postgresql://${DB_HOST:ep-orange-wind-atqctp03-pooler.c-9.us-east-1.aws.neon.tech}:${DB_PORT:5432}/${DB_NAME:neondb}?sslMode=${DB_SSL_MODE:require}
+    username: ${DB_USER:neondb_owner}
+    password: ${DB_PASSWORD:npg_GfKjIS9lg4ry}
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql

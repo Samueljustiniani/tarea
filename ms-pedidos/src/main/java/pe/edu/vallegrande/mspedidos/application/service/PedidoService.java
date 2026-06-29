@@ -33,14 +33,15 @@ public class PedidoService implements IPedidoServicePort {
 
     @Override
     public Mono<Pedido> create(Pedido order) {
-        return productoClientPort.findById(order.getId())
-                .switchIfEmpty(Mono.error(new ResponseStatusException(HttpStatus.NOT_FOUND, "Pedido no encontrado")))
+        Long productId = Long.valueOf(order.getProductId());
+        return productoClientPort.findById(productId)
+                .switchIfEmpty(Mono.error(new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado")))
                 .flatMap(product -> {
-                    if (product.getStock()< order.getQuantity()){
+                    if (product.getStock() < order.getQuantity()){
                         return Mono.error(new ResponseStatusException(HttpStatus.BAD_REQUEST, "Stock insuficiente"));
                     }
 
-                    return productoClientPort.decreaseStock(order.getId(), order.getQuantity())
+                    return productoClientPort.decreaseStock(productId, order.getQuantity())
                             .flatMap(updated -> {
                                 order.setTotal(product.getPrice() * order.getQuantity());
                                 order.setStatus("CONFIRMADO");

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ms-productos-config
+  namespace: default
+data:
+  SERVER_PORT: "8081"
+  DB_HOST: "ep-orange-wind-atqctp03-pooler.c-9.us-east-1.aws.neon.tech"
+  DB_PORT: "5432"
+  DB_NAME: "neondb"
+  DB_USER: "neondb_owner"
+  DB_PASSWORD: "npg_GfKjIS9lg4ry"
+  DB_SSL_MODE: "require"
